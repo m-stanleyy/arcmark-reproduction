@@ -1,2 +1,4 @@
-def hello() -> str:
-    return "Hello from arcmark-reproduction!"
+from .config import ArcMarkConfig
+from .watermark import ArcMark
+
+__all__ = ["ArcMarkConfig", "ArcMark"]
