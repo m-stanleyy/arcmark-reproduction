@@ -13,7 +13,8 @@ def encode_message(
         phi: float,
     ) -> tuple[int, float]:
     ''' Encode message m at time t.
-    Return:
+    
+    Returns:
         C_t: codeword at time t.
         z_t: channel input at time t.  
     '''
