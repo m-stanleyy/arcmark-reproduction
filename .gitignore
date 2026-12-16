@@ -21,6 +21,7 @@ wheels/
 htmlcov/
 .tox/
 .nox/
+test.ipynb
 
 # Linting and type checking
 .ruff_cache/

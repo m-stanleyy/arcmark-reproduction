@@ -1,4 +1,3 @@
-from .config import ArcMarkConfig
 from collections.abc import Sequence
 import numpy as np
 from hashlib import sha256
