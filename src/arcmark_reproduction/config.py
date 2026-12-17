@@ -2,6 +2,7 @@ from dataclasses import asdict, dataclass
 from pathlib import Path
 from typing import Any
 import math
+from typing import Literal
 
 import yaml
 
@@ -15,6 +16,8 @@ class ArcMarkConfig:
     r: int = 64
     phi: float = 0.0
     context_width: int = 3
+    device: Literal["auto", "cuda", "cpu"] = "auto"
+    decoder_batch_size: int = 4096
 
     def __post_init__(self) -> None:
         """Validate configuration parameters."""

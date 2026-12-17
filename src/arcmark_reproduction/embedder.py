@@ -1,22 +1,7 @@
 import numpy as np
 import numpy.typing as npt
 import ot
-
-TWO_PI = 2*np.pi
-
-def angular_dist(
-        theta_1: npt.ArrayLike,
-        theta_2: npt.ArrayLike,
-        ) -> npt.NDArray[np.float64] | np.float64:
-    ''' compute angular distance between theta_1 and theta_2 using broadcasting 
-    assumes theta_1 and theta_2 are in [0, 2pi)
-    '''
-    theta_1 = np.asarray(theta_1, dtype=np.float64)
-    theta_2 = np.asarray(theta_2, dtype=np.float64)
-    arg1 = np.abs(theta_1 - theta_2)
-    arg2 = TWO_PI - arg1
-    d = np.minimum(arg1, arg2)
-    return d
+from .math_utils import TWO_PI, angular_dist
 
 def construct_cost_matrix(
         C_t: int,
@@ -74,8 +59,6 @@ def solve_OT(
             f"OT solver failed to satisfy marginal constraints: "
             f"row_error={row_error:.3e}, "
             f"col_error={col_error:.3e}")
-
-
     return T
 
 def embed_message(

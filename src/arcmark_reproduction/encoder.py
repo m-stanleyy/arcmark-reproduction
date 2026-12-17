@@ -2,7 +2,7 @@ from collections.abc import Sequence
 import numpy as np
 import numpy.typing as npt
 
-TWO_PI = 2*np.pi
+from .math_utils import TWO_PI
 
 def encode_message(
         m: npt.NDArray[np.uint8],

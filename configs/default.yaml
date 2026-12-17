@@ -3,3 +3,5 @@ p: 16
 r: 64
 phi: 0.0
 context_width: 3
+device: auto
+decoder_batch_sz: 4096
